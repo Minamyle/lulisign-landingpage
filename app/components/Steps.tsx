@@ -30,7 +30,6 @@ const steps = [
 export default function Steps() {
   return (
     <section className="relative mx-auto max-w-7xl px-6 py-28">
-      {/* GRID BACKGROUND */}
       <div className="pointer-events-none absolute inset-0 grid grid-cols-12 opacity-30">
         {Array.from({ length: 120 }).map((_, i) => (
           <div key={i} className="border border-border/60" />
@@ -38,7 +37,6 @@ export default function Steps() {
       </div>
 
       <div className="relative">
-        {/* TITLE */}
         <p className="text-center text-sm uppercase tracking-[0.35em] text-muted-foreground">
           4 Easy steps to use
         </p>
@@ -53,15 +51,12 @@ export default function Steps() {
                 key={step.number}
                 className="relative flex h-[220px] w-[90px] flex-col items-center justify-center"
               >
-                {/* NUMBER (top) */}
                 <div className="absolute top-0 text-xs font-medium text-muted-foreground">
                   {step.number}
                 </div>
 
-                {/* COLORED BAR */}
                 <div className={`absolute inset-0 ${step.color} opacity-70`} />
 
-                {/* ICON */}
                 <div className="relative z-10 flex flex-col items-center justify-center gap-3 text-white">
                   <Icon size={22} strokeWidth={2.2} />
                   <p className="text-xs text-center leading-tight">
