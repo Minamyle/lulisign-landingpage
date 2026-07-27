@@ -116,7 +116,7 @@ export default function Footer() {
           </p>
 
           <p className="mt-auto pt-16 text-sm text-brand-grey200/70">
-            © 2025 All Rights Reserved by Lulisign
+            © {new Date().getFullYear()} All Rights Reserved by Lulisign
           </p>
         </div>
 
