@@ -10,7 +10,7 @@ import Workflows from "./components/Workflows";
 
 export default function Home() {
   return (
-    <main className="bg-background text-foreground">
+    <main className="  w-full ">
       <Navbar />
       <Hero />
       <TrustedBy />

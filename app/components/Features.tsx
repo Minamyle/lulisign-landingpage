@@ -1,3 +1,5 @@
+import { Instrument_Serif } from "next/font/google";
+
 const benefits = [
   {
     title: "A Seamless Signing Experience",
@@ -9,13 +11,18 @@ const benefits = [
     title: "Track Every Step",
   },
 ];
-
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+});
 export default function Features() {
   return (
     <section className="mx-auto max-w-5xl px-6 py-24">
       <div className="grid gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <div>
-          <h2 className="mt-4 text-4xl font-semibold leading-tight text-foreground sm:text-5xl">
+          <h2
+            className={`mt-4 text-4xl lg:text-[64px] w-fit lg:w-[527px] leading-24  text-brand-grey900  sm:text-5xl ${instrumentSerif.className}`}
+          >
             Individuals & Teams just love to use LuliSign
           </h2>
 
