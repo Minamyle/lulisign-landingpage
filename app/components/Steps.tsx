@@ -1,7 +1,9 @@
 "use client";
 
+import { fadeUp, stagger, viewport } from "@/lib/motion";
 import { Instrument_Serif } from "next/font/google";
-import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
 
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
@@ -200,12 +202,22 @@ const steps = [
 
 export default function Steps() {
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const reduced = useReducedMotion();
+
+  useEffect(() => {
+    if (paused || reduced) return;
+    const id = window.setInterval(() => {
+      setActive((index) => (index + 1) % steps.length);
+    }, 2400);
+    return () => window.clearInterval(id);
+  }, [paused, reduced]);
 
   return (
     <section className="relative w-full overflow-hidden bg-white py-24 lg:py-32">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="animate-grid-pan pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
             "linear-gradient(to right, #E8EBF6 1px, transparent 1px), linear-gradient(to bottom, #E8EBF6 1px, transparent 1px)",
@@ -214,15 +226,24 @@ export default function Steps() {
       />
 
       <div className="relative mx-auto max-w-7xl px-6">
-        <h2
+        <motion.h2
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
           className={`text-center text-[28px] leading-none text-brand-grey900 sm:text-[32px] ${instrumentSerif.className}`}
         >
           4 Easy steps to use
-        </h2>
+        </motion.h2>
 
-        <div
+        <motion.div
           className="mt-12 flex justify-center sm:mt-14"
-          onMouseLeave={() => setActive(0)}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+          variants={stagger}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
         >
           <div
             className="flex shadow-[0_18px_50px_-12px_rgba(23,23,23,0.12)]"
@@ -233,13 +254,18 @@ export default function Steps() {
               const Icon = step.Icon;
 
               return (
-                <button
+                <motion.button
                   key={step.number}
                   type="button"
                   role="listitem"
+                  variants={fadeUp}
                   aria-current={isActive ? "step" : undefined}
                   onMouseEnter={() => setActive(index)}
-                  onFocus={() => setActive(index)}
+                  onFocus={() => {
+                    setPaused(true);
+                    setActive(index);
+                  }}
+                  onBlur={() => setPaused(false)}
                   onClick={() => setActive(index)}
                   className={`relative h-[220px] shrink-0 cursor-pointer overflow-hidden border-0 p-0 text-left transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#274BFF] sm:h-[268px] ${
                     isActive ? "w-[148px] sm:w-[200px]" : "w-[70px] sm:w-24"
@@ -272,11 +298,11 @@ export default function Steps() {
                       </span>
                     </div>
                   </div>
-                </button>
+                </motion.button>
               );
             })}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

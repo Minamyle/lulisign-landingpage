@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import { Instrument_Serif } from "next/font/google";
+import { motion, useReducedMotion } from "framer-motion";
+import { fadeUp, stagger, viewport } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
@@ -41,9 +44,16 @@ const benefits: Benefit[] = [
   },
 ];
 
+function highlightRows(openIndex: number) {
+  if (openIndex < 0) return [-1, -1] as const;
+  const startRow = openIndex === 3 ? 4 : openIndex;
+  return [startRow, startRow + 1] as const;
+}
+
 export default function Features() {
-  // First item starts open, matching the mockup.
   const [openIndex, setOpenIndex] = useState<number>(0);
+  const reduced = useReducedMotion();
+  const [rowStart, rowEnd] = highlightRows(openIndex);
 
   const toggle = (index: number) => {
     setOpenIndex((prev) => (prev === index ? -1 : index));
@@ -52,18 +62,28 @@ export default function Features() {
   return (
     <section className="mx-auto max-w-6xl px-6 py-24">
       <div className="grid gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-        <div>
-          <h2
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+          variants={stagger}
+        >
+          <motion.h2
+            variants={fadeUp}
             className={`w-fit text-4xl leading-[1.1] text-[#171717] sm:text-5xl lg:w-[527px] lg:text-[64px] ${instrumentSerif.className}`}
           >
             Individuals &amp; Teams just love to use Lulisign
-          </h2>
+          </motion.h2>
 
-          <div className="mt-10 border-t border-[#EDEDED]">
+          <motion.div variants={stagger} className="mt-10 border-t border-[#EDEDED]">
             {benefits.map((item, index) => {
               const isOpen = openIndex === index;
               return (
-                <div key={item.title} className="border-b border-[#EDEDED]">
+                <motion.div
+                  key={item.title}
+                  variants={fadeUp}
+                  className="border-b border-[#EDEDED]"
+                >
                   <button
                     type="button"
                     onClick={() => toggle(index)}
@@ -107,21 +127,54 @@ export default function Features() {
                       </button>
                     </div>
                   </div>
-                </div>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        </motion.div>
+
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+          className="relative h-[420px] w-full overflow-hidden rounded-sm"
+        >
+          <div className="absolute inset-0 grid grid-cols-8 grid-rows-6">
+            {Array.from({ length: 48 }).map((_, i) => {
+              const row = Math.floor(i / 8);
+              const highlighted = row >= rowStart && row <= rowEnd;
+              return (
+                <div
+                  key={i}
+                  className={cn(
+                    "border border-[#E7E9F5] transition-colors duration-500",
+                    !reduced && "grid-cell-pulse",
+                    highlighted && "bg-[#274BFF]/10",
+                  )}
+                  style={
+                    reduced
+                      ? undefined
+                      : {
+                          animationDelay: `${(i % 8) * 0.12 + row * 0.08}s`,
+                        }
+                  }
+                />
               );
             })}
           </div>
-        </div>
-
-        {/* RIGHT SIDE (GRID LIKE FIGMA) */}
-        <div className="relative h-[420px] w-full overflow-hidden rounded-sm">
-          <div className="absolute inset-0 grid grid-cols-8 grid-rows-6">
-            {Array.from({ length: 48 }).map((_, i) => (
-              <div key={i} className="border border-[#E7E9F5]" />
-            ))}
-          </div>
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-[6%] w-[88%] rounded-lg bg-[#274BFF]/10"
+            animate={{
+              top: `${(Math.max(openIndex, 0) / 4) * 70 + 8}%`,
+              height: "28%",
+              opacity: openIndex < 0 ? 0 : 1,
+            }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/60 to-transparent" />
-        </div>
+        </motion.div>
       </div>
     </section>
   );

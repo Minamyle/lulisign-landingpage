@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -14,6 +14,7 @@ import { Icons } from "./Icons";
 import { Nunito } from "next/font/google";
 import Link from "next/link";
 import { Menu } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const nunito = Nunito({
   subsets: ["latin"],
@@ -29,9 +30,24 @@ function navHref(item: string) {
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur-xl px-4 py-3 sm:px-6 sm:py-4">
+    <header
+      className={cn(
+        "sticky top-0 z-50 border-b border-border/70 px-4 sm:px-6 transition-[padding,background-color,backdrop-filter] duration-300",
+        scrolled
+          ? "bg-background/80 py-2 backdrop-blur-2xl sm:py-2.5"
+          : "bg-background/95 py-3 backdrop-blur-xl sm:py-4",
+      )}
+    >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 sm:gap-6">
         <div className="flex min-w-0 items-center gap-2">
           <div className="bg-brand-b900 text-sidebar-primary-foreground flex aspect-square size-6 shrink-0 items-center justify-center rounded-[5px]">

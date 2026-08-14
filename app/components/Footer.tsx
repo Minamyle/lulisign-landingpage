@@ -1,6 +1,11 @@
+"use client";
+
 import { Icons } from "./Icons";
 import { Nunito } from "next/font/google";
 import Link from "next/link";
+import { motion } from "framer-motion";
+import { fadeUp, stagger, viewport } from "@/lib/motion";
+import { MagneticButton } from "./MagneticButton";
 
 const nunito = Nunito({
   subsets: ["latin"],
@@ -87,7 +92,7 @@ export default function Footer() {
   return (
     <footer className="relative overflow-hidden bg-brand-b20 px-6 py-16 sm:py-20">
       <div
-        className="pointer-events-none absolute inset-0 opacity-40"
+        className="animate-grid-pan pointer-events-none absolute inset-0 opacity-40"
         style={{
           backgroundImage: `
             linear-gradient(to right, rgba(39, 75, 255, 0.08) 1px, transparent 1px),
@@ -97,27 +102,44 @@ export default function Footer() {
         }}
       />
 
-      {/* CTA */}
-      <div className="relative mx-auto flex max-w-3xl flex-col items-center pb-24 pt-8 text-center sm:pb-32 sm:pt-12">
-        <h2 className="font-serif text-4xl font-normal leading-tight text-brand-grey900 sm:text-5xl">
-          Ready to Simplify Your Document Workflow?
-        </h2>
-
-        <p className="mt-5 text-lg text-brand-grey200">
-          Start sending and signing documents the smarter way, —today.
-        </p>
-
-        <Link
-          href="#"
-          className="mt-8 inline-flex items-center justify-center rounded-full bg-brand-b900 px-7 py-3.5 text-sm font-semibold text-white transition hover:opacity-90"
+      <motion.div
+        className="relative mx-auto flex max-w-3xl flex-col items-center pb-24 pt-8 text-center sm:pb-32 sm:pt-12"
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewport}
+        variants={stagger}
+      >
+        <motion.h2
+          variants={fadeUp}
+          className="font-serif text-4xl font-normal leading-tight text-brand-grey900 sm:text-5xl"
         >
-          Get started for free
-        </Link>
-      </div>
+          Ready to Simplify Your Document Workflow?
+        </motion.h2>
 
-      {/* Links */}
-      <div className="relative mx-auto grid max-w-7xl gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_auto] lg:gap-16">
-        <div className="flex min-h-full flex-col">
+        <motion.p variants={fadeUp} className="mt-5 text-lg text-brand-grey200">
+          Start sending and signing documents the smarter way, —today.
+        </motion.p>
+
+        <motion.div variants={fadeUp}>
+          <MagneticButton>
+            <Link
+              href="#"
+              className="btn-shine mt-8 inline-flex items-center justify-center rounded-full bg-brand-b900 px-7 py-3.5 text-sm font-semibold text-white transition hover:opacity-90"
+            >
+              Get started for free
+            </Link>
+          </MagneticButton>
+        </motion.div>
+      </motion.div>
+
+      <motion.div
+        className="relative mx-auto grid max-w-7xl gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_auto] lg:gap-16"
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewport}
+        variants={stagger}
+      >
+        <motion.div variants={fadeUp} className="flex min-h-full flex-col">
           <div className="flex items-center gap-2">
             <div className="flex aspect-square size-6 items-center justify-center rounded-[5px] bg-brand-b900 text-sidebar-primary-foreground">
               <Icons.Logo2 className="size-3.75" />
@@ -137,48 +159,65 @@ export default function Footer() {
           <p className="mt-auto pt-16 text-sm text-brand-grey200/70">
             © {new Date().getFullYear()} All Rights Reserved by Lulisign
           </p>
-        </div>
+        </motion.div>
 
-        <nav aria-label="Product" className="flex flex-col gap-5">
+        <motion.nav
+          variants={stagger}
+          aria-label="Product"
+          className="flex flex-col gap-5"
+        >
           {productLinks.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="text-sm text-brand-grey200 transition hover:text-brand-grey900"
-            >
-              {link.label}
-            </Link>
+            <motion.div key={link.label} variants={fadeUp}>
+              <Link
+                href={link.href}
+                className="text-sm text-brand-grey200 transition hover:text-brand-grey900"
+              >
+                {link.label}
+              </Link>
+            </motion.div>
           ))}
-        </nav>
+        </motion.nav>
 
-        <nav aria-label="Support" className="flex flex-col gap-5">
+        <motion.nav
+          variants={stagger}
+          aria-label="Support"
+          className="flex flex-col gap-5"
+        >
           {supportLinks.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="text-sm text-brand-grey200 transition hover:text-brand-grey900"
-            >
-              {link.label}
-            </Link>
+            <motion.div key={link.label} variants={fadeUp}>
+              <Link
+                href={link.href}
+                className="text-sm text-brand-grey200 transition hover:text-brand-grey900"
+              >
+                {link.label}
+              </Link>
+            </motion.div>
           ))}
-        </nav>
+        </motion.nav>
 
-        <nav
+        <motion.nav
+          variants={stagger}
           aria-label="Social"
           className="flex flex-row gap-5 sm:flex-col sm:items-start lg:pl-4"
         >
           {socialLinks.map((link) => (
-            <Link
+            <motion.div
               key={link.label}
-              href={link.href}
-              aria-label={link.label}
-              className="text-brand-grey200 transition hover:text-brand-grey900"
+              variants={fadeUp}
+              whileHover={{ scale: 1.12 }}
+              whileTap={{ scale: 0.96 }}
             >
-              {link.icon}
-            </Link>
+              <Link
+                href={link.href}
+                aria-label={link.label}
+                className="text-brand-grey200 transition hover:text-brand-grey900"
+              >
+                {link.icon}
+              </Link>
+            </motion.div>
           ))}
-        </nav>
-      </div>
+        </motion.nav>
+      </motion.div>
     </footer>
   );
 }
