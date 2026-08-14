@@ -97,6 +97,25 @@ export default function Footer() {
         }}
       />
 
+      {/* CTA */}
+      <div className="relative mx-auto flex max-w-3xl flex-col items-center pb-24 pt-8 text-center sm:pb-32 sm:pt-12">
+        <h2 className="font-serif text-4xl font-normal leading-tight text-brand-grey900 sm:text-5xl">
+          Ready to Simplify Your Document Workflow?
+        </h2>
+
+        <p className="mt-5 text-lg text-brand-grey200">
+          Start sending and signing documents the smarter way, —today.
+        </p>
+
+        <Link
+          href="#"
+          className="mt-8 inline-flex items-center justify-center rounded-full bg-brand-b900 px-7 py-3.5 text-sm font-semibold text-white transition hover:opacity-90"
+        >
+          Get started for free
+        </Link>
+      </div>
+
+      {/* Links */}
       <div className="relative mx-auto grid max-w-7xl gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_auto] lg:gap-16">
         <div className="flex min-h-full flex-col">
           <div className="flex items-center gap-2">

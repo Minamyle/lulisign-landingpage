@@ -36,7 +36,9 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${inter.variable}  `}
     >
-      <body className="min-h-full  flex flex-col antialiased">{children}</body>
+      <body className="min-h-full w-full   flex flex-col antialiased">
+        {children}
+      </body>
     </html>
   );
 }

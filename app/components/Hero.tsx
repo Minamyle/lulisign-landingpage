@@ -26,9 +26,9 @@ const float = {
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden py-28 w-full flex-1">
+    <section className="relative overflow-hidden py-16 sm:py-20 lg:py-28 w-full flex-1">
       <motion.div
-        className="mx-auto max-w-full px-6 text-center"
+        className="mx-auto max-w-full px-4 sm:px-6 text-center"
         initial="hidden"
         animate="visible"
         transition={{ staggerChildren: 0.12, delayChildren: 0.08 }}
@@ -36,7 +36,7 @@ export default function Hero() {
         <motion.h1
           variants={fadeUp}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className={`mt-6 text-3xl relative inline-block font-extralight leading-tight tracking-tight text-foreground sm:text-6xl lg:text-[120px] ${instrumentSerif.className}`}
+          className={`mt-2 sm:mt-6 text-4xl relative inline-block whitespace-nowrap font-extralight leading-[1.15] tracking-tight text-foreground pb-7 sm:pb-10 sm:text-6xl lg:pb-2 lg:text-[120px] ${instrumentSerif.className}`}
         >
           Sign Documents
           <motion.span
@@ -47,7 +47,7 @@ export default function Hero() {
               duration: 0.5,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className={`${caveat.className} ring-2 ring-white absolute left-[62%] top-[65%] w-52 -mt-1.5 -translate-x-1/2 text-5xl text-[#274BFF] bg-white/70 backdrop-blur-[6px] px-10 py-1 rounded-lg shadow-lg`}
+            className={`${caveat.className} ring-2 ring-white absolute left-[58%] sm:left-[62%] top-[70%] sm:top-[65%] w-28 sm:w-40 lg:w-52 -mt-1.5 -translate-x-1/2 text-[1.75rem] sm:text-4xl lg:text-5xl text-[#274BFF] bg-white/70 backdrop-blur-[6px] px-4 sm:px-8 lg:px-10 py-0.5 sm:py-1 rounded-lg shadow-lg`}
           >
             Faster
           </motion.span>
@@ -56,7 +56,7 @@ export default function Hero() {
         <motion.p
           variants={fadeUp}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mt-10 max-w-169.75 text-base lg:text-xl text-brand-grey900 sm:text-lg"
+          className="mx-auto mt-6 sm:mt-10 max-w-xl lg:max-w-169.75 text-base lg:text-xl text-brand-grey900 sm:text-lg"
         >
           LuliSign helps sending, signing, and managing documents effortlessly,
           — with powerful workflows, real-time tracking, and seamless automation
@@ -66,18 +66,18 @@ export default function Hero() {
         <motion.div
           variants={fadeUp}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row"
+          className="mt-8 mx-auto flex w-full max-w-xs flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center sm:gap-4"
         >
           <Button
             size="lg"
-            className="px-6 h-10! bg-[#274BFF] text-white rounded-4xl"
+            className="px-6 h-11 sm:h-10! w-full sm:w-auto bg-[#274BFF] text-white rounded-4xl"
           >
             Get started for free
           </Button>
           <Button
             variant="outline"
             size="lg"
-            className="px-6 h-10! bg-white text-black rounded-4xl"
+            className="px-6 h-11 sm:h-10! w-full sm:w-auto bg-white text-black rounded-4xl"
           >
             See how it works
           </Button>
@@ -86,7 +86,7 @@ export default function Hero() {
         <motion.div
           variants={fadeUp}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-8 flex flex-wrap justify-center gap-3 text-xs font-medium text-muted-foreground"
+          className="mt-6 sm:mt-8 flex flex-wrap justify-center gap-2 sm:gap-3 text-xs font-medium text-muted-foreground"
         >
           {[
             "No credit card",
@@ -96,7 +96,7 @@ export default function Hero() {
           ].map((label) => (
             <span
               key={label}
-              className="rounded-full border bg-muted px-3 py-1.5"
+              className="rounded-full border bg-muted px-2.5 py-1 sm:px-3 sm:py-1.5"
             >
               {label}
             </span>
@@ -106,9 +106,11 @@ export default function Hero() {
         <motion.div
           variants={fadeUp}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative! shadow-2xl flex justify-center! scale-[87%]"
+          className="relative mt-8 sm:mt-10 w-full overflow-hidden rounded-xl shadow-2xl h-[240px] sm:h-[360px] md:h-[480px] lg:mt-8 lg:h-auto lg:overflow-visible lg:rounded-none lg:shadow-2xl lg:flex lg:justify-center lg:scale-[87%]"
         >
-          <MainDashboard />
+          <div className="pointer-events-none h-full w-[960px] origin-top-left scale-[0.38] sm:w-[1100px] sm:scale-[0.55] md:w-[1280px] md:scale-[0.68] lg:pointer-events-auto lg:h-auto lg:w-full lg:origin-center lg:scale-100">
+            <MainDashboard />
+          </div>
 
           <motion.div
             animate={float}
@@ -140,6 +142,7 @@ export default function Hero() {
             </p>
           </motion.div>
 
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t from-background to-transparent lg:hidden" />
           <div className="absolute -z-10 inset-0 bg-gradient-to-b from-blue-100/40 to-transparent blur-3xl" />
         </motion.div>
       </motion.div>

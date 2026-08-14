@@ -13,21 +13,24 @@ const instrumentSerif = Instrument_Serif({
 });
 export default function TrustedBy() {
   return (
-    <section className="py-20">
-      <div className="mx-auto max-w-4xl flex flex-col items-center justify-center  px-6 text-center">
+    <section className="py-12 sm:py-16 lg:py-20">
+      <div className="mx-auto max-w-4xl flex flex-col items-center justify-center px-4 sm:px-6 text-center">
         <h2
-          className={`text-2xl lg:text-[56px] font-normal w-fit lg:w-193.5  text-foreground sm:text-3xl ${instrumentSerif.className}`}
+          className={`text-2xl sm:text-3xl md:text-4xl lg:text-[56px] font-normal w-full max-w-xl lg:max-w-193.5 leading-snug lg:leading-tight text-foreground ${instrumentSerif.className}`}
         >
           Trusted by forward-thinking teams that value speed, security and
           simplicity.
         </h2>
 
-        <div className="mt-14 flex items-center -ml-10 scale-95  justify-center gap-10 opacity-60 ">
+        <div className="mt-8 sm:mt-12 lg:mt-14 grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-x-8 gap-y-6 sm:gap-10 opacity-60 w-full max-w-md sm:max-w-none sm:scale-95">
           {brands.map((brand) => {
             const Icon = brand.icon;
             return (
-              <div key={brand.id} className="flex items-center justify-center">
-                <Icon className="h-15 w-auto" />
+              <div
+                key={brand.id}
+                className="flex items-center justify-center"
+              >
+                <Icon className="h-10 sm:h-12 lg:h-15 w-auto" />
               </div>
             );
           })}

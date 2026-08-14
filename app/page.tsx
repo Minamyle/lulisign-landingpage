@@ -1,4 +1,3 @@
-import CTA from "./components/CTA";
 import Features from "./components/Features";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
@@ -10,7 +9,7 @@ import Workflows from "./components/Workflows";
 
 export default function Home() {
   return (
-    <main className="  w-full ">
+    <main className=" w-full">
       <Navbar />
       <Hero />
       <TrustedBy />
@@ -19,7 +18,6 @@ export default function Home() {
       <Steps />
 
       <PricingCards />
-      <CTA />
       <Footer />
     </main>
   );
